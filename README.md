@@ -49,3 +49,9 @@ Use your own page and branch name for your work. On GitHub, check that your comm
 - Open one pull request together, check who made the commit, then merge it.
 - Have everyone switch to `main` and pull the merged page so they can see how updates arrive.
 - Agree on what each person will finish on Sunday and Monday before Tuesday's class.
+
+## Home page
+
+Open `index.html` in a browser while connected to the internet. Bootstrap's CSS link and JavaScript bundle are included in the HTML. The Home page starts with a navbar, an intro, sections for featured and upcoming events, and a footer.
+
+Use the same Bootstrap links on the other pages. For each event, show the title, date, time, and location. The navbar links can be updated as the group pages are added.
