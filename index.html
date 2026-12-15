@@ -20,7 +20,9 @@
         <ul class="navbar-nav ms-auto">
           <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="#featured">Featured</a></li>
-          <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="saved-events.html">Saved Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
         </ul>
       </div>
     </div>
@@ -32,12 +34,84 @@
 
     <section id="featured" class="my-4" aria-labelledby="featured-title">
       <h2 id="featured-title">Featured events</h2>
-      <p>Featured events will appear here.</p>
+      <div id="featuredCarousel" class="carousel slide bg-dark text-white rounded" role="region" aria-label="Featured event slides">
+        <div class="carousel-inner text-center">
+          <div class="carousel-item active">
+            <div class="w-75 mx-auto px-2 py-4 py-md-5">
+              <h3 class="h4">Campus Music Festival</h3>
+              <p class="mb-1"><time datetime="2027-04-18T17:00">18 April 2027 at 17:00</time></p>
+              <p class="mb-0">Main Campus Green</p>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="w-75 mx-auto px-2 py-4 py-md-5">
+              <h3 class="h4">Technology &amp; Innovation Day</h3>
+              <p class="mb-1"><time datetime="2027-04-22T10:00">22 April 2027 at 10:00</time></p>
+              <p class="mb-0">Engineering Building</p>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="w-75 mx-auto px-2 py-4 py-md-5">
+              <h3 class="h4">Student Career Fair</h3>
+              <p class="mb-1"><time datetime="2027-04-25T11:00">25 April 2027 at 11:00</time></p>
+              <p class="mb-0">University Sports Hall</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous featured event</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next featured event</span>
+        </button>
+      </div>
     </section>
 
     <section id="events" class="my-4" aria-labelledby="events-title">
       <h2 id="events-title">Upcoming events</h2>
-      <p>The campus event list is coming soon.</p>
+      <p class="text-body-secondary">Sample events for the class project.</p>
+      <div class="row row-cols-1 row-cols-md-3 g-3">
+        <div class="col">
+          <article class="card h-100">
+            <div class="card-body d-flex flex-column">
+              <h3 class="h5 card-title">Campus Music Festival</h3>
+              <p class="card-text mb-1"><time datetime="2027-04-18T17:00">18 April 2027</time> · 17:00–21:00</p>
+              <p class="card-text text-body-secondary mb-2">Main Campus Green</p>
+              <p class="card-text">Hear student bands perform on campus.</p>
+              <a class="btn btn-outline-dark align-self-start mt-auto" href="event-details.html#music-festival">View details<span class="visually-hidden"> for Campus Music Festival</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col">
+          <article class="card h-100">
+            <div class="card-body d-flex flex-column">
+              <h3 class="h5 card-title">Technology &amp; Innovation Day</h3>
+              <p class="card-text mb-1"><time datetime="2027-04-22T10:00">22 April 2027</time> · 10:00–15:00</p>
+              <p class="card-text text-body-secondary mb-2">Engineering Building</p>
+              <p class="card-text">See demos of projects made by students.</p>
+              <a class="btn btn-outline-dark align-self-start mt-auto" href="event-details.html#technology-day">View details<span class="visually-hidden"> for Technology &amp; Innovation Day</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col">
+          <article class="card h-100">
+            <div class="card-body d-flex flex-column">
+              <h3 class="h5 card-title">Student Career Fair</h3>
+              <p class="card-text mb-1"><time datetime="2027-04-25T11:00">25 April 2027</time> · 11:00–16:00</p>
+              <p class="card-text text-body-secondary mb-2">University Sports Hall</p>
+              <p class="card-text">Meet employers and ask about internships.</p>
+              <a class="btn btn-outline-dark align-self-start mt-auto" href="event-details.html#career-fair">View details<span class="visually-hidden"> for Student Career Fair</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
   </main>
 
