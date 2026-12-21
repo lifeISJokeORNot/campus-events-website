@@ -1,67 +1,326 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact Us | Campus Events</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Contact Us | Campus Events</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+          crossorigin="anonymous">
 </head>
+
 <body>
-  <nav class="navbar navbar-expand-md bg-dark" data-bs-theme="dark" aria-label="Main navigation">
-    <div class="container">
-      <a class="navbar-brand" href="index.html">Campus Events</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
-              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
 
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#featured">Featured</a></li>
-          <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
-          <li class="nav-item"><a class="nav-link" href="saved-events.html">Saved Events</a></li>
-          <li class="nav-item"><a class="nav-link active" href="contact.html" aria-current="page">Contact</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+    <!-- Shared Navigation Bar -->
+    <nav class="navbar navbar-expand-md bg-dark"
+         data-bs-theme="dark"
+         aria-label="Main navigation">
 
-  <main class="container py-4">
-    <div class="row">
-      <div class="col-md-8 col-lg-6">
-        <h1>Contact Us</h1>
-        <p class="text-body-secondary">Ask a question or suggest a campus event.</p>
+        <div class="container">
 
-        <form>
-          <div class="mb-3">
-            <label for="name" class="form-label">Name</label>
-            <input type="text" class="form-control" id="name" name="name" autocomplete="name" required>
-          </div>
+            <a class="navbar-brand" href="index.html">
+                Campus Events
+            </a>
 
-          <div class="mb-3">
-            <label for="email" class="form-label">Email</label>
-            <input type="email" class="form-control" id="email" name="email" autocomplete="email" required>
-          </div>
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNav"
+                    aria-controls="mainNav"
+                    aria-expanded="false"
+                    aria-label="Toggle menu">
 
-          <div class="mb-3">
-            <label for="message" class="form-label">Message</label>
-            <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
-          </div>
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-          <button type="submit" class="btn btn-dark" disabled>Send message</button>
-          <p class="form-text mb-0">Sending is disabled in this draft.</p>
-        </form>
-      </div>
-    </div>
-  </main>
+            <div class="collapse navbar-collapse" id="mainNav">
 
-  <footer class="border-top bg-light py-3">
-    <div class="container">Campus Events · Internet Programming</div>
-  </footer>
+                <ul class="navbar-nav ms-auto">
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
-          integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#featured">Featured</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="events.html">Events</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="saved-events.html">Saved Events</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active"
+                           href="contact.html"
+                           aria-current="page">Contact</a>
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Main Contact Page -->
+    <main class="container py-5">
+
+        <!-- Page Heading -->
+        <div class="text-center mb-5">
+
+            <h1 class="display-5 fw-bold">Contact Us</h1>
+
+            <p class="lead text-body-secondary">
+                Have a question or suggestion?
+                Get in touch with our Campus Events team.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- Contact Information Section -->
+            <div class="col-lg-5">
+
+                <div class="card bg-dark text-white border-0 shadow h-100">
+
+                    <div class="card-body p-4">
+
+                        <h2 class="h3 mb-3">How Can We Help?</h2>
+
+                        <p class="text-white-50">
+                            We welcome questions, feedback and suggestions
+                            about campus events.
+                        </p>
+
+                        <hr class="border-light">
+
+                        <div class="mb-4">
+
+                            <h3 class="h5">General Enquiries</h3>
+
+                            <p class="text-white-50 mb-0">
+                                Contact us for general questions about
+                                the Campus Events website.
+                            </p>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <h3 class="h5">Event Suggestions</h3>
+
+                            <p class="text-white-50 mb-0">
+                                Share your ideas about events that
+                                could be organized on campus.
+                            </p>
+
+                        </div>
+
+                        <div>
+
+                            <h3 class="h5">Website Support</h3>
+
+                            <p class="text-white-50 mb-0">
+                                Report problems or suggest improvements
+                                to our website.
+                            </p>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Contact Form Section -->
+            <div class="col-lg-7">
+
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <h2 class="h3 mb-4">Send Us a Message</h2>
+
+                        <form id="contactForm" novalidate>
+
+                            <!-- Full Name -->
+                            <div class="mb-3">
+
+                                <label for="fullName" class="form-label">
+                                    Full Name
+                                </label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       id="fullName"
+                                       name="fullName"
+                                       placeholder="Enter your full name"
+                                       autocomplete="name"
+                                       minlength="2"
+                                       maxlength="100"
+                                       required>
+
+                                <div class="invalid-feedback">
+                                    Please enter your name (at least 2 characters).
+                                </div>
+
+                            </div>
+
+
+                            <!-- Email Address -->
+                            <div class="mb-3">
+
+                                <label for="email" class="form-label">
+                                    Email Address
+                                </label>
+
+                                <input type="email"
+                                       class="form-control"
+                                       id="email"
+                                       name="email"
+                                       placeholder="Enter your email address"
+                                       autocomplete="email"
+                                       maxlength="254"
+                                       required>
+
+                                <div class="invalid-feedback">
+                                    Please enter a valid email address.
+                                </div>
+
+                            </div>
+
+
+                            <!-- Subject -->
+                            <div class="mb-3">
+
+                                <label for="subject" class="form-label">
+                                    Subject
+                                </label>
+
+                                <select class="form-select"
+                                        id="subject"
+                                        name="subject"
+                                        required>
+
+                                    <option value="" selected disabled>
+                                        Choose a subject
+                                    </option>
+
+                                    <option value="General Enquiry">
+                                        General Enquiry
+                                    </option>
+
+                                    <option value="Event Suggestion">
+                                        Event Suggestion
+                                    </option>
+
+                                    <option value="Website Support">
+                                        Website Support
+                                    </option>
+
+                                    <option value="Other">
+                                        Other
+                                    </option>
+
+                                </select>
+
+                                <div class="invalid-feedback">
+                                    Please select a subject.
+                                </div>
+
+                            </div>
+
+
+                            <!-- Message -->
+                            <div class="mb-3">
+
+                                <label for="message" class="form-label">
+                                    Your Message
+                                </label>
+
+                                <textarea class="form-control"
+                                          id="message"
+                                          name="message"
+                                          rows="5"
+                                          minlength="10"
+                                          maxlength="1000"
+                                          placeholder="Write your message here..."
+                                          required></textarea>
+
+                                <div class="d-flex justify-content-between">
+
+                                    <div class="invalid-feedback">
+                                        Please enter a message of at least 10 characters.
+                                    </div>
+
+                                    <small class="text-body-secondary ms-auto">
+                                        <span id="characterCount">0</span>/1000
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Submit and Reset Buttons -->
+                            <div class="d-flex gap-2 flex-wrap">
+
+                                <button type="submit" class="btn btn-dark">
+                                    Send Message
+                                </button>
+
+                                <button type="reset" class="btn btn-outline-secondary">
+                                    Clear Form
+                                </button>
+
+                            </div>
+
+
+                            <!-- Notification Area -->
+                            <div id="formAlert"
+                                 class="alert d-none mt-4"
+                                 role="status"
+                                 aria-live="polite">
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="border-top bg-light py-3">
+
+        <div class="container text-center">
+            Campus Events &middot; Internet Programming
+        </div>
+
+    </footer>
+
+
+    <!-- Bootstrap 5 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+            crossorigin="anonymous"></script>
+
 </body>
 </html>
