@@ -4,13 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Event Details | Campus Events</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="images/ce-logo.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
   <nav class="navbar navbar-expand-md bg-dark" data-bs-theme="dark" aria-label="Main navigation">
     <div class="container">
-      <a class="navbar-brand" href="index.html">Campus Events</a>
+      <a class="navbar-brand d-inline-flex align-items-center gap-2" href="index.html">
+        <img src="images/ce-logo.png" width="32" height="32" alt="">
+        Campus Events
+      </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
               aria-controls="mainNav" aria-expanded="false" aria-label="Toggle menu">
         <span class="navbar-toggler-icon"></span>
@@ -21,6 +25,8 @@
           <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="index.html#featured">Featured</a></li>
           <li class="nav-item"><a class="nav-link active" href="events.html" aria-current="location">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="saved-events.html">Saved Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
         </ul>
       </div>
     </div>
@@ -30,6 +36,7 @@
     <h1>Event Details</h1>
 
     <article class="card my-3" id="music-festival">
+      <img src="images/music-festival.jpg" class="card-img-top object-fit-cover w-100" alt="" width="1100" height="650" loading="lazy" style="height: clamp(11rem, 32vw, 20rem);">
       <div class="card-body">
         <h2 class="h4 card-title">Campus Music Festival</h2>
         <dl>
@@ -41,11 +48,15 @@
           <dd>Main Campus Green</dd>
         </dl>
         <p>Student bands will play throughout the evening. You can also visit the food stalls on the campus green.</p>
-        <a href="events.html#music-festival">Back to Events</a>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <a class="btn btn-dark" href="saved-events.html?save=music-festival">Save event<span class="visually-hidden"> Campus Music Festival</span></a>
+          <a href="events.html#music-festival">Back to Events</a>
+        </div>
       </div>
     </article>
 
     <article class="card my-3" id="technology-day">
+      <img src="images/technology-day.jpg" class="card-img-top object-fit-cover w-100" alt="" width="1100" height="650" loading="lazy" style="height: clamp(11rem, 32vw, 20rem);">
       <div class="card-body">
         <h2 class="h4 card-title">Technology &amp; Innovation Day</h2>
         <dl>
@@ -57,11 +68,15 @@
           <dd>Engineering Building</dd>
         </dl>
         <p>Visit student project stands, watch live demonstrations, and ask the teams how they made their projects.</p>
-        <a href="events.html#technology-day">Back to Events</a>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <a class="btn btn-dark" href="saved-events.html?save=technology-day">Save event<span class="visually-hidden"> Technology &amp; Innovation Day</span></a>
+          <a href="events.html#technology-day">Back to Events</a>
+        </div>
       </div>
     </article>
 
     <article class="card my-3" id="career-fair">
+      <img src="images/career-fair.jpg" class="card-img-top object-fit-cover w-100" alt="" width="1100" height="650" loading="lazy" style="height: clamp(11rem, 32vw, 20rem);">
       <div class="card-body">
         <h2 class="h4 card-title">Student Career Fair</h2>
         <dl>
@@ -73,11 +88,15 @@
           <dd>University Sports Hall</dd>
         </dl>
         <p>Talk to employers about internships and graduate jobs. You can bring a copy of your CV to share with employers you meet.</p>
-        <a href="events.html#career-fair">Back to Events</a>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <a class="btn btn-dark" href="saved-events.html?save=career-fair">Save event<span class="visually-hidden"> Student Career Fair</span></a>
+          <a href="events.html#career-fair">Back to Events</a>
+        </div>
       </div>
     </article>
 
     <article class="card my-3" id="art-exhibition">
+      <img src="images/art-exhibition.jpg" class="card-img-top object-fit-cover w-100" alt="" width="1100" height="650" loading="lazy" style="height: clamp(11rem, 32vw, 20rem);">
       <div class="card-body">
         <h2 class="h4 card-title">Art &amp; Design Exhibition</h2>
         <dl>
@@ -89,11 +108,15 @@
           <dd>Arts Centre Gallery</dd>
         </dl>
         <p>See student work in illustration, photography, mixed media, and design.</p>
-        <a href="events.html#art-exhibition">Back to Events</a>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <a class="btn btn-dark" href="saved-events.html?save=art-exhibition">Save event<span class="visually-hidden"> Art &amp; Design Exhibition</span></a>
+          <a href="events.html#art-exhibition">Back to Events</a>
+        </div>
       </div>
     </article>
 
     <article class="card my-3" id="sports-day">
+      <img src="images/sports-day.jpg" class="card-img-top object-fit-cover w-100" alt="" width="1100" height="650" loading="lazy" style="height: clamp(11rem, 32vw, 20rem);">
       <div class="card-body">
         <h2 class="h4 card-title">University Sports Day</h2>
         <dl>
@@ -105,11 +128,15 @@
           <dd>University Sports Grounds</dd>
         </dl>
         <p>Join friendly competitions or watch teams from different departments play.</p>
-        <a href="events.html#sports-day">Back to Events</a>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <a class="btn btn-dark" href="saved-events.html?save=sports-day">Save event<span class="visually-hidden"> University Sports Day</span></a>
+          <a href="events.html#sports-day">Back to Events</a>
+        </div>
       </div>
     </article>
 
     <article class="card my-3" id="photo-workshop">
+      <img src="images/photo-workshop.jpg" class="card-img-top object-fit-cover w-100" alt="" width="1100" height="650" loading="lazy" style="height: clamp(11rem, 32vw, 20rem);">
       <div class="card-body">
         <h2 class="h4 card-title">Photography Workshop</h2>
         <dl>
@@ -121,11 +148,15 @@
           <dd>Media Studio, Block B</dd>
         </dl>
         <p>Try basic composition and lighting. Bring a camera or use your phone.</p>
-        <a href="events.html#photo-workshop">Back to Events</a>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <a class="btn btn-dark" href="saved-events.html?save=photo-workshop">Save event<span class="visually-hidden"> Photography Workshop</span></a>
+          <a href="events.html#photo-workshop">Back to Events</a>
+        </div>
       </div>
     </article>
 
     <article class="card my-3" id="culture-day">
+      <img src="images/culture-day.jpg" class="card-img-top object-fit-cover w-100" alt="" width="1100" height="650" loading="lazy" style="height: clamp(11rem, 32vw, 20rem);">
       <div class="card-body">
         <h2 class="h4 card-title">International Culture Day</h2>
         <dl>
@@ -137,11 +168,15 @@
           <dd>Central Courtyard</dd>
         </dl>
         <p>Students will share food, music, traditional clothing, and activities from their cultures.</p>
-        <a href="events.html#culture-day">Back to Events</a>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <a class="btn btn-dark" href="saved-events.html?save=culture-day">Save event<span class="visually-hidden"> International Culture Day</span></a>
+          <a href="events.html#culture-day">Back to Events</a>
+        </div>
       </div>
     </article>
 
     <article class="card my-3" id="startup-meetup">
+      <img src="images/startup-meetup.jpg" class="card-img-top object-fit-cover w-100" alt="" width="1100" height="650" loading="lazy" style="height: clamp(11rem, 32vw, 20rem);">
       <div class="card-body">
         <h2 class="h4 card-title">Startup &amp; Entrepreneurship Meetup</h2>
         <dl>
@@ -153,11 +188,15 @@
           <dd>Business School, Room 204</dd>
         </dl>
         <p>Meet early-stage founders and talk about what it takes to turn a project into a business.</p>
-        <a href="events.html#startup-meetup">Back to Events</a>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <a class="btn btn-dark" href="saved-events.html?save=startup-meetup">Save event<span class="visually-hidden"> Startup &amp; Entrepreneurship Meetup</span></a>
+          <a href="events.html#startup-meetup">Back to Events</a>
+        </div>
       </div>
     </article>
 
     <article class="card my-3" id="reading-club">
+      <img src="images/reading-club.jpg" class="card-img-top object-fit-cover w-100" alt="" width="1100" height="650" loading="lazy" style="height: clamp(11rem, 32vw, 20rem);">
       <div class="card-body">
         <h2 class="h4 card-title">Book Reading Club</h2>
         <dl>
@@ -169,11 +208,15 @@
           <dd>University Library</dd>
         </dl>
         <p>Join a relaxed discussion and share a book you’ve enjoyed.</p>
-        <a href="events.html#reading-club">Back to Events</a>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <a class="btn btn-dark" href="saved-events.html?save=reading-club">Save event<span class="visually-hidden"> Book Reading Club</span></a>
+          <a href="events.html#reading-club">Back to Events</a>
+        </div>
       </div>
     </article>
 
     <article class="card my-3" id="guest-conference">
+      <img src="images/guest-conference.jpg" class="card-img-top object-fit-cover w-100" alt="" width="1100" height="650" loading="lazy" style="height: clamp(11rem, 32vw, 20rem);">
       <div class="card-body">
         <h2 class="h4 card-title">Guest Speaker Conference</h2>
         <dl>
@@ -185,13 +228,31 @@
           <dd>Main Auditorium</dd>
         </dl>
         <p>Attend a campus talk followed by a question-and-answer session with students and faculty.</p>
-        <a href="events.html#guest-conference">Back to Events</a>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <a class="btn btn-dark" href="saved-events.html?save=guest-conference">Save event<span class="visually-hidden"> Guest Speaker Conference</span></a>
+          <a href="events.html#guest-conference">Back to Events</a>
+        </div>
       </div>
     </article>
   </main>
 
-  <footer class="border-top bg-light py-3">
-    <div class="container">Campus Events · Internet Programming</div>
+  <footer class="bg-dark text-light py-4 mt-auto">
+    <div class="container">
+      <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-3">
+        <a class="d-inline-flex align-items-center gap-2 link-light text-decoration-none fw-semibold" href="index.html">
+          <img src="images/ce-logo.png" width="32" height="32" alt="">
+          Campus Events
+        </a>
+
+        <nav class="d-flex flex-wrap gap-3" aria-label="Footer navigation">
+          <a class="link-light" href="events.html">Events</a>
+          <a class="link-light" href="saved-events.html">Saved Events</a>
+          <a class="link-light" href="contact.html">Contact</a>
+        </nav>
+      </div>
+
+      <p class="small text-white-50 mt-3 mb-0">AII005 &middot; Internet Programming</p>
+    </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
