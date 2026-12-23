@@ -4,13 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Events | Campus Events</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="images/ce-logo.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
   <nav class="navbar navbar-expand-md bg-dark" data-bs-theme="dark" aria-label="Main navigation">
     <div class="container">
-      <a class="navbar-brand" href="index.html">Campus Events</a>
+      <a class="navbar-brand d-inline-flex align-items-center gap-2" href="index.html">
+        <img src="images/ce-logo.png" width="32" height="32" alt="">
+        Campus Events
+      </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
               aria-controls="mainNav" aria-expanded="false" aria-label="Toggle menu">
         <span class="navbar-toggler-icon"></span>
@@ -21,6 +25,8 @@
           <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="index.html#featured">Featured</a></li>
           <li class="nav-item"><a class="nav-link active" href="events.html" aria-current="page">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="saved-events.html">Saved Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
         </ul>
       </div>
     </div>
@@ -28,133 +34,188 @@
 
   <main class="container py-4">
     <h1>Upcoming events</h1>
-    <p class="text-body-secondary">Sample events for the class project.</p>
+    <p class="text-body-secondary">Browse the sample events and save the ones you want to revisit.</p>
 
     <div class="row row-cols-1 row-cols-md-3 g-3">
       <div class="col">
         <article class="card h-100" id="music-festival">
+          <img src="images/music-festival.jpg" class="card-img-top img-fluid" alt="" width="1100" height="650" loading="lazy">
           <div class="card-body d-flex flex-column">
             <h2 class="h5 card-title">Campus Music Festival</h2>
             <p class="card-text mb-1"><time datetime="2027-04-18">18 April 2027</time> · 17:00–21:00</p>
             <p class="card-text text-body-secondary mb-2">Main Campus Green</p>
             <p class="card-text">Hear student bands perform on campus.</p>
-            <a class="btn btn-outline-dark align-self-start mt-auto" href="event-details.html#music-festival">View details<span class="visually-hidden"> for Campus Music Festival</span></a>
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+              <a class="btn btn-outline-dark" href="event-details.html#music-festival">View details<span class="visually-hidden"> for Campus Music Festival</span></a>
+              <a class="btn btn-dark" href="saved-events.html?save=music-festival">Save event<span class="visually-hidden"> Campus Music Festival</span></a>
+            </div>
           </div>
         </article>
       </div>
 
       <div class="col">
         <article class="card h-100" id="technology-day">
+          <img src="images/technology-day.jpg" class="card-img-top img-fluid" alt="" width="1100" height="650" loading="lazy">
           <div class="card-body d-flex flex-column">
             <h2 class="h5 card-title">Technology &amp; Innovation Day</h2>
             <p class="card-text mb-1"><time datetime="2027-04-22">22 April 2027</time> · 10:00–15:00</p>
             <p class="card-text text-body-secondary mb-2">Engineering Building</p>
             <p class="card-text">See demos of projects made by students.</p>
-            <a class="btn btn-outline-dark align-self-start mt-auto" href="event-details.html#technology-day">View details<span class="visually-hidden"> for Technology &amp; Innovation Day</span></a>
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+              <a class="btn btn-outline-dark" href="event-details.html#technology-day">View details<span class="visually-hidden"> for Technology &amp; Innovation Day</span></a>
+              <a class="btn btn-dark" href="saved-events.html?save=technology-day">Save event<span class="visually-hidden"> Technology &amp; Innovation Day</span></a>
+            </div>
           </div>
         </article>
       </div>
 
       <div class="col">
         <article class="card h-100" id="career-fair">
+          <img src="images/career-fair.jpg" class="card-img-top img-fluid" alt="" width="1100" height="650" loading="lazy">
           <div class="card-body d-flex flex-column">
             <h2 class="h5 card-title">Student Career Fair</h2>
             <p class="card-text mb-1"><time datetime="2027-04-25">25 April 2027</time> · 11:00–16:00</p>
             <p class="card-text text-body-secondary mb-2">University Sports Hall</p>
             <p class="card-text">Meet employers and ask about internships.</p>
-            <a class="btn btn-outline-dark align-self-start mt-auto" href="event-details.html#career-fair">View details<span class="visually-hidden"> for Student Career Fair</span></a>
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+              <a class="btn btn-outline-dark" href="event-details.html#career-fair">View details<span class="visually-hidden"> for Student Career Fair</span></a>
+              <a class="btn btn-dark" href="saved-events.html?save=career-fair">Save event<span class="visually-hidden"> Student Career Fair</span></a>
+            </div>
           </div>
         </article>
       </div>
 
       <div class="col">
         <article class="card h-100" id="art-exhibition">
+          <img src="images/art-exhibition.jpg" class="card-img-top img-fluid" alt="" width="1100" height="650" loading="lazy">
           <div class="card-body d-flex flex-column">
             <h2 class="h5 card-title">Art &amp; Design Exhibition</h2>
             <p class="card-text mb-1"><time datetime="2027-04-29">29 April 2027</time> · 09:00–18:00</p>
             <p class="card-text text-body-secondary mb-2">Arts Centre Gallery</p>
             <p class="card-text">See work by student artists and designers.</p>
-            <a class="btn btn-outline-dark align-self-start mt-auto" href="event-details.html#art-exhibition">View details<span class="visually-hidden"> for Art &amp; Design Exhibition</span></a>
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+              <a class="btn btn-outline-dark" href="event-details.html#art-exhibition">View details<span class="visually-hidden"> for Art &amp; Design Exhibition</span></a>
+              <a class="btn btn-dark" href="saved-events.html?save=art-exhibition">Save event<span class="visually-hidden"> Art &amp; Design Exhibition</span></a>
+            </div>
           </div>
         </article>
       </div>
 
       <div class="col">
         <article class="card h-100" id="sports-day">
+          <img src="images/sports-day.jpg" class="card-img-top img-fluid" alt="" width="1100" height="650" loading="lazy">
           <div class="card-body d-flex flex-column">
             <h2 class="h5 card-title">University Sports Day</h2>
             <p class="card-text mb-1"><time datetime="2027-05-03">3 May 2027</time> · 09:30–16:00</p>
             <p class="card-text text-body-secondary mb-2">University Sports Grounds</p>
             <p class="card-text">Join friendly games or cheer for your department.</p>
-            <a class="btn btn-outline-dark align-self-start mt-auto" href="event-details.html#sports-day">View details<span class="visually-hidden"> for University Sports Day</span></a>
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+              <a class="btn btn-outline-dark" href="event-details.html#sports-day">View details<span class="visually-hidden"> for University Sports Day</span></a>
+              <a class="btn btn-dark" href="saved-events.html?save=sports-day">Save event<span class="visually-hidden"> University Sports Day</span></a>
+            </div>
           </div>
         </article>
       </div>
 
       <div class="col">
         <article class="card h-100" id="photo-workshop">
+          <img src="images/photo-workshop.jpg" class="card-img-top img-fluid" alt="" width="1100" height="650" loading="lazy">
           <div class="card-body d-flex flex-column">
             <h2 class="h5 card-title">Photography Workshop</h2>
             <p class="card-text mb-1"><time datetime="2027-05-06">6 May 2027</time> · 13:00–15:30</p>
             <p class="card-text text-body-secondary mb-2">Media Studio, Block B</p>
             <p class="card-text">Practise taking photos with a camera or phone.</p>
-            <a class="btn btn-outline-dark align-self-start mt-auto" href="event-details.html#photo-workshop">View details<span class="visually-hidden"> for Photography Workshop</span></a>
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+              <a class="btn btn-outline-dark" href="event-details.html#photo-workshop">View details<span class="visually-hidden"> for Photography Workshop</span></a>
+              <a class="btn btn-dark" href="saved-events.html?save=photo-workshop">Save event<span class="visually-hidden"> Photography Workshop</span></a>
+            </div>
           </div>
         </article>
       </div>
 
       <div class="col">
         <article class="card h-100" id="culture-day">
+          <img src="images/culture-day.jpg" class="card-img-top img-fluid" alt="" width="1100" height="650" loading="lazy">
           <div class="card-body d-flex flex-column">
             <h2 class="h5 card-title">International Culture Day</h2>
             <p class="card-text mb-1"><time datetime="2027-05-09">9 May 2027</time> · 12:00–17:00</p>
             <p class="card-text text-body-secondary mb-2">Central Courtyard</p>
             <p class="card-text">Try food and see performances from different cultures.</p>
-            <a class="btn btn-outline-dark align-self-start mt-auto" href="event-details.html#culture-day">View details<span class="visually-hidden"> for International Culture Day</span></a>
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+              <a class="btn btn-outline-dark" href="event-details.html#culture-day">View details<span class="visually-hidden"> for International Culture Day</span></a>
+              <a class="btn btn-dark" href="saved-events.html?save=culture-day">Save event<span class="visually-hidden"> International Culture Day</span></a>
+            </div>
           </div>
         </article>
       </div>
 
       <div class="col">
         <article class="card h-100" id="startup-meetup">
+          <img src="images/startup-meetup.jpg" class="card-img-top img-fluid" alt="" width="1100" height="650" loading="lazy">
           <div class="card-body d-flex flex-column">
             <h2 class="h5 card-title">Startup &amp; Entrepreneurship Meetup</h2>
             <p class="card-text mb-1"><time datetime="2027-05-12">12 May 2027</time> · 14:00–17:00</p>
             <p class="card-text text-body-secondary mb-2">Business School, Room 204</p>
             <p class="card-text">Hear from new founders and share your ideas.</p>
-            <a class="btn btn-outline-dark align-self-start mt-auto" href="event-details.html#startup-meetup">View details<span class="visually-hidden"> for Startup &amp; Entrepreneurship Meetup</span></a>
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+              <a class="btn btn-outline-dark" href="event-details.html#startup-meetup">View details<span class="visually-hidden"> for Startup &amp; Entrepreneurship Meetup</span></a>
+              <a class="btn btn-dark" href="saved-events.html?save=startup-meetup">Save event<span class="visually-hidden"> Startup &amp; Entrepreneurship Meetup</span></a>
+            </div>
           </div>
         </article>
       </div>
 
       <div class="col">
         <article class="card h-100" id="reading-club">
+          <img src="images/reading-club.jpg" class="card-img-top img-fluid" alt="" width="1100" height="650" loading="lazy">
           <div class="card-body d-flex flex-column">
             <h2 class="h5 card-title">Book Reading Club</h2>
             <p class="card-text mb-1"><time datetime="2027-05-15">15 May 2027</time> · 15:00–16:30</p>
             <p class="card-text text-body-secondary mb-2">University Library</p>
             <p class="card-text">Talk about books and share recommendations.</p>
-            <a class="btn btn-outline-dark align-self-start mt-auto" href="event-details.html#reading-club">View details<span class="visually-hidden"> for Book Reading Club</span></a>
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+              <a class="btn btn-outline-dark" href="event-details.html#reading-club">View details<span class="visually-hidden"> for Book Reading Club</span></a>
+              <a class="btn btn-dark" href="saved-events.html?save=reading-club">Save event<span class="visually-hidden"> Book Reading Club</span></a>
+            </div>
           </div>
         </article>
       </div>
 
       <div class="col">
         <article class="card h-100" id="guest-conference">
+          <img src="images/guest-conference.jpg" class="card-img-top img-fluid" alt="" width="1100" height="650" loading="lazy">
           <div class="card-body d-flex flex-column">
             <h2 class="h5 card-title">Guest Speaker Conference</h2>
             <p class="card-text mb-1"><time datetime="2027-05-19">19 May 2027</time> · 10:30–12:30</p>
             <p class="card-text text-body-secondary mb-2">Main Auditorium</p>
             <p class="card-text">Listen to a guest talk and ask questions.</p>
-            <a class="btn btn-outline-dark align-self-start mt-auto" href="event-details.html#guest-conference">View details<span class="visually-hidden"> for Guest Speaker Conference</span></a>
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+              <a class="btn btn-outline-dark" href="event-details.html#guest-conference">View details<span class="visually-hidden"> for Guest Speaker Conference</span></a>
+              <a class="btn btn-dark" href="saved-events.html?save=guest-conference">Save event<span class="visually-hidden"> Guest Speaker Conference</span></a>
+            </div>
           </div>
         </article>
       </div>
     </div>
   </main>
 
-  <footer class="border-top bg-light py-3">
-    <div class="container">Campus Events · Internet Programming</div>
+  <footer class="bg-dark text-light py-4 mt-auto">
+    <div class="container">
+      <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-3">
+        <a class="d-inline-flex align-items-center gap-2 link-light text-decoration-none fw-semibold" href="index.html">
+          <img src="images/ce-logo.png" width="32" height="32" alt="">
+          Campus Events
+        </a>
+
+        <nav class="d-flex flex-wrap gap-3" aria-label="Footer navigation">
+          <a class="link-light" href="events.html">Events</a>
+          <a class="link-light" href="saved-events.html">Saved Events</a>
+          <a class="link-light" href="contact.html">Contact</a>
+        </nav>
+      </div>
+
+      <p class="small text-white-50 mt-3 mb-0">AII005 &middot; Internet Programming</p>
+    </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
