@@ -4,13 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Saved Events | Campus Events</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="images/ce-logo.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
   <nav class="navbar navbar-expand-md bg-dark" data-bs-theme="dark" aria-label="Main navigation">
     <div class="container">
-      <a class="navbar-brand" href="index.html">Campus Events</a>
+      <a class="navbar-brand d-inline-flex align-items-center gap-2" href="index.html">
+        <img src="images/ce-logo.png" width="32" height="32" alt="">
+        Campus Events
+      </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
               aria-controls="mainNav" aria-expanded="false" aria-label="Toggle menu">
         <span class="navbar-toggler-icon"></span>
@@ -22,6 +26,7 @@
           <li class="nav-item"><a class="nav-link" href="index.html#featured">Featured</a></li>
           <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
           <li class="nav-item"><a class="nav-link active" href="saved-events.html" aria-current="page">Saved Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
         </ul>
       </div>
     </div>
@@ -29,51 +34,140 @@
 
   <main class="container py-4">
     <h1>Saved Events</h1>
-    <p class="text-body-secondary">Sample saved events for the class project.</p>
-
-    <div class="row row-cols-1 row-cols-md-3 g-3">
-      <div class="col">
-        <article class="card h-100">
-          <div class="card-body">
-            <h2 class="h5 card-title">Campus Music Festival</h2>
-            <p class="card-text mb-1"><time datetime="2027-04-18">18 April 2027</time> · 17:00–21:00</p>
-            <p class="card-text text-body-secondary">Main Campus Green</p>
-            <a class="btn btn-outline-dark" href="event-details.html#music-festival">View details<span class="visually-hidden"> for Campus Music Festival</span></a>
-          </div>
-        </article>
-      </div>
-
-      <div class="col">
-        <article class="card h-100">
-          <div class="card-body">
-            <h2 class="h5 card-title">Technology &amp; Innovation Day</h2>
-            <p class="card-text mb-1"><time datetime="2027-04-22">22 April 2027</time> · 10:00–15:00</p>
-            <p class="card-text text-body-secondary">Engineering Building</p>
-            <a class="btn btn-outline-dark" href="event-details.html#technology-day">View details<span class="visually-hidden"> for Technology &amp; Innovation Day</span></a>
-          </div>
-        </article>
-      </div>
-
-      <div class="col">
-        <article class="card h-100">
-          <div class="card-body">
-            <h2 class="h5 card-title">Student Career Fair</h2>
-            <p class="card-text mb-1"><time datetime="2027-04-25">25 April 2027</time> · 11:00–16:00</p>
-            <p class="card-text text-body-secondary">University Sports Hall</p>
-            <a class="btn btn-outline-dark" href="event-details.html#career-fair">View details<span class="visually-hidden"> for Student Career Fair</span></a>
-          </div>
-        </article>
-      </div>
-    </div>
-
-    <a class="btn btn-dark mt-4" href="events.html">Explore Events</a>
+    <p id="savedStatus" class="mb-2" role="status"></p>
+    <p id="storageNote" class="text-body-secondary" hidden>Saved events will reset when you leave this page.</p>
+    <p id="emptyMessage">You have no saved events yet.</p>
+    <noscript><p>Turn on JavaScript to save events.</p></noscript>
+    <div class="row row-cols-1 row-cols-md-3 g-3" id="savedList"></div>
+    <a class="btn btn-dark mt-3" href="events.html" id="exploreEvents">Explore Events</a>
   </main>
 
-  <footer class="border-top bg-light py-3">
-    <div class="container">Campus Events · Internet Programming</div>
+  <template id="savedCard">
+    <div class="col">
+      <article class="card h-100">
+        <img class="card-img-top img-fluid" alt="" width="1100" height="650" loading="lazy">
+        <div class="card-body d-flex flex-column">
+          <h2 class="h5 card-title"></h2>
+          <p class="card-text mb-1"><time></time> <span class="event-time"></span></p>
+          <p class="card-text text-body-secondary event-location"></p>
+          <div class="d-flex flex-wrap gap-2 mt-auto">
+            <a class="btn btn-outline-dark event-details">View details</a>
+            <button type="button" class="btn btn-outline-danger remove-event">Remove</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </template>
+
+  <footer class="bg-dark text-light py-4 mt-auto">
+    <div class="container">
+      <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-3">
+        <a class="d-inline-flex align-items-center gap-2 link-light text-decoration-none fw-semibold" href="index.html">
+          <img src="images/ce-logo.png" width="32" height="32" alt="">
+          Campus Events
+        </a>
+
+        <nav class="d-flex flex-wrap gap-3" aria-label="Footer navigation">
+          <a class="link-light" href="events.html">Events</a>
+          <a class="link-light" href="saved-events.html">Saved Events</a>
+          <a class="link-light" href="contact.html">Contact</a>
+        </nav>
+      </div>
+
+      <p class="small text-white-50 mt-3 mb-0">AII005 &middot; Internet Programming</p>
+    </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
           integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script>
+    const events = [
+      {"id": "music-festival", "name": "Campus Music Festival", "date": "2027-04-18", "dateLabel": "18 April 2027", "time": "17:00–21:00", "location": "Main Campus Green"},
+      {"id": "technology-day", "name": "Technology & Innovation Day", "date": "2027-04-22", "dateLabel": "22 April 2027", "time": "10:00–15:00", "location": "Engineering Building"},
+      {"id": "career-fair", "name": "Student Career Fair", "date": "2027-04-25", "dateLabel": "25 April 2027", "time": "11:00–16:00", "location": "University Sports Hall"},
+      {"id": "art-exhibition", "name": "Art & Design Exhibition", "date": "2027-04-29", "dateLabel": "29 April 2027", "time": "09:00–18:00", "location": "Arts Centre Gallery"},
+      {"id": "sports-day", "name": "University Sports Day", "date": "2027-05-03", "dateLabel": "3 May 2027", "time": "09:30–16:00", "location": "University Sports Grounds"},
+      {"id": "photo-workshop", "name": "Photography Workshop", "date": "2027-05-06", "dateLabel": "6 May 2027", "time": "13:00–15:30", "location": "Media Studio, Block B"},
+      {"id": "culture-day", "name": "International Culture Day", "date": "2027-05-09", "dateLabel": "9 May 2027", "time": "12:00–17:00", "location": "Central Courtyard"},
+      {"id": "startup-meetup", "name": "Startup & Entrepreneurship Meetup", "date": "2027-05-12", "dateLabel": "12 May 2027", "time": "14:00–17:00", "location": "Business School, Room 204"},
+      {"id": "reading-club", "name": "Book Reading Club", "date": "2027-05-15", "dateLabel": "15 May 2027", "time": "15:00–16:30", "location": "University Library"},
+      {"id": "guest-conference", "name": "Guest Speaker Conference", "date": "2027-05-19", "dateLabel": "19 May 2027", "time": "10:30–12:30", "location": "Main Auditorium"}
+    ];
+    const storageKey = "campusSavedEvents";
+    const savedList = document.getElementById("savedList");
+    const savedCard = document.getElementById("savedCard");
+    const savedStatus = document.getElementById("savedStatus");
+    const emptyMessage = document.getElementById("emptyMessage");
+    const storageNote = document.getElementById("storageNote");
+    let savedIds = [];
+
+    const pageUrl = new URL(window.location.href);
+    const requestedId = pageUrl.searchParams.get("save");
+    if (pageUrl.searchParams.has("save")) {
+      pageUrl.searchParams.delete("save");
+      history.replaceState(null, "", pageUrl);
+    }
+
+    try {
+      const storedIds = JSON.parse(localStorage.getItem(storageKey) || "[]");
+      if (Array.isArray(storedIds)) {
+        savedIds = [...new Set(storedIds)].filter(id => events.some(event => event.id === id));
+      }
+    } catch {
+      storageNote.hidden = false;
+    }
+
+    function storeSavedEvents() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(savedIds));
+        storageNote.hidden = true;
+      } catch {
+        storageNote.hidden = false;
+      }
+    }
+
+    function showSavedEvents() {
+      savedList.replaceChildren();
+      emptyMessage.hidden = savedIds.length > 0;
+
+      for (const id of savedIds) {
+        const event = events.find(item => item.id === id);
+        const card = savedCard.content.cloneNode(true);
+        card.querySelector("img").src = "images/" + event.id + ".jpg";
+        card.querySelector("h2").textContent = event.name;
+        const date = card.querySelector("time");
+        date.dateTime = event.date;
+        date.textContent = event.dateLabel;
+        card.querySelector(".event-time").textContent = "· " + event.time;
+        card.querySelector(".event-location").textContent = event.location;
+        const details = card.querySelector(".event-details");
+        details.href = "event-details.html#" + event.id;
+        details.setAttribute("aria-label", "View details for " + event.name);
+        const remove = card.querySelector(".remove-event");
+        remove.setAttribute("aria-label", "Remove " + event.name);
+        remove.addEventListener("click", function () {
+          savedIds = savedIds.filter(savedId => savedId !== event.id);
+          storeSavedEvents();
+          showSavedEvents();
+          savedStatus.textContent = event.name + " removed.";
+          const nextButton = savedList.querySelector("button");
+          (nextButton || document.getElementById("exploreEvents")).focus();
+        });
+        savedList.append(card);
+      }
+    }
+
+    const requestedEvent = events.find(event => event.id === requestedId);
+    if (requestedEvent) {
+      if (savedIds.includes(requestedEvent.id)) {
+        savedStatus.textContent = requestedEvent.name + " is already saved.";
+      } else {
+        savedIds.push(requestedEvent.id);
+        storeSavedEvents();
+        savedStatus.textContent = requestedEvent.name + " saved.";
+      }
+    }
+    showSavedEvents();
+  </script>
 </body>
 </html>
