@@ -12,6 +12,211 @@
           rel="stylesheet"
           integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
           crossorigin="anonymous">
+    <!-- International Telephone Input CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.13/dist/css/intlTelInput.min.css">
+
+    <style>
+        .iti {
+            display: block;
+            width: 100%;
+        }
+
+        .iti input[type="tel"] {
+            width: 100%;
+        }
+    </style>
+    <style id="campus-map-final-size-style">
+
+        #campusLocationMap {
+            width: 100%;
+            margin-top: 3rem;
+        }
+
+        #campusLocationMap .campus-map-frame {
+            width: 100%;
+            height: 575px;
+            min-height: 575px;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        #campusLocationMap .campus-map-frame iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        #campusLocationMap > a {
+            font-size: 1rem;
+        }
+
+        @media (max-width: 767.98px) {
+            #campusLocationMap .campus-map-frame {
+                height: 450px;
+                min-height: 450px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #campusLocationMap .campus-map-frame {
+                height: 400px;
+                min-height: 400px;
+            }
+        }
+
+    </style>
+    <style id="campus-footer-style">
+
+        .campus-site-footer {
+            width: 100%;
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 36px 0 30px;
+        }
+
+        .campus-footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .campus-footer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #f8f9fa;
+        }
+
+        .campus-footer-brand:hover {
+            color: #f8f9fa;
+        }
+
+        .campus-footer-logo {
+            width: 48px;
+            height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background-color: #d7f36a;
+            color: #212529;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .campus-footer-title {
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .campus-footer-nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .campus-footer-nav a {
+            color: #f8f9fa;
+            font-size: 18px;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .campus-footer-nav a:hover {
+            color: #d7f36a;
+        }
+
+        .campus-footer-course {
+            margin-top: 26px;
+            color: #adb5bd;
+            font-size: 18px;
+        }
+
+        @media (max-width: 767.98px) {
+
+            .campus-footer-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .campus-footer-nav {
+                gap: 18px;
+            }
+
+            .campus-footer-nav a {
+                font-size: 16px;
+            }
+
+            .campus-footer-course {
+                margin-top: 22px;
+                font-size: 15px;
+            }
+
+        }
+
+    </style>
+    <style id="campus-header-brand-style">
+
+        .navbar-brand.campus-header-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        .campus-header-logo {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background-color: #d7f36a;
+            color: #212529;
+            font-size: 21px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .campus-header-brand-text {
+            color: #f8f9fa;
+            font-size: 24px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .campus-header-brand:hover .campus-header-brand-text {
+            color: #d7f36a;
+        }
+
+        @media (max-width: 400px) {
+            .campus-header-logo {
+                width: 42px;
+                height: 42px;
+                min-width: 42px;
+            }
+
+            .campus-header-brand-text {
+                font-size: 20px;
+            }
+        }
+
+    </style>
+    <!-- Campus Events Browser Tab Icon -->
+    <link id="campus-events-favicon"
+          rel="icon"
+          type="image/svg+xml"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='%23d7f36a'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='%23212529'%3ECE%3C/text%3E%3C/svg%3E">
+
+    <meta name="theme-color" content="#212529">
 </head>
 
 <body>
@@ -23,9 +228,10 @@
 
         <div class="container">
 
-            <a class="navbar-brand" href="index.html">
-                Campus Events
-            </a>
+            <a class="navbar-brand campus-header-brand" href="index.html">
+    <span class="campus-header-logo" aria-hidden="true">CE</span>
+    <span class="campus-header-brand-text">Campus Events</span>
+</a>
 
             <button class="navbar-toggler"
                     type="button"
@@ -202,7 +408,34 @@
                             </div>
 
 
-                            <!-- Subject -->
+                                                        <!-- International Phone Number -->
+                            <div class="mb-3">
+
+                                <label for="phoneNumber" class="form-label">
+                                    Phone Number
+                                </label>
+
+                                <input type="tel"
+                                       class="form-control"
+                                       id="phoneNumber"
+                                       name="phoneNumber"
+                                       autocomplete="tel"
+                                       inputmode="tel"
+                                       placeholder="Enter your phone number"
+                                       aria-describedby="phoneHelp phoneError"
+                                       required>
+
+                                <div class="form-text" id="phoneHelp">
+                                    Select your country code and enter your phone number.
+                                </div>
+
+                                <div class="invalid-feedback" id="phoneError">
+                                    Please enter a valid phone number.
+                                </div>
+
+                            </div>
+
+<!-- Subject -->
                             <div class="mb-3">
 
                                 <label for="subject" class="form-label">
@@ -304,14 +537,98 @@
 
         </div>
 
+    <!-- Campus Location Map -->
+        <!-- Campus Location -->
+    <section id="campusLocationMap"
+             class="campus-location-section"
+             aria-labelledby="campusLocationHeading">
+
+        <div class="mb-4">
+
+            <h2 id="campusLocationHeading"
+                class="display-6 fw-semibold mb-2">
+                Campus Location
+            </h2>
+
+            <p class="fs-4 text-secondary mb-0">
+                Near East University
+            </p>
+
+        </div>
+
+        <!-- Google Maps -->
+        <div class="campus-map-frame">
+
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13036.634905089006!2d33.3182954576111!3d35.22741859902238!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0:0xb704548b1127a239!2sNear+East+University!5e0!3m2!1sen!2ses!4v1591611627530!5m2!1sen!2ses"
+                title="Near East University campus location on Google Maps"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+
+        </div>
+
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Near%20East%20University%2C%20Nicosia%2C%20Northern%20Cyprus"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="d-inline-block mt-3">
+                Get directions
+            </a>
+
+    </section>
+
     </main>
 
 
     <!-- Footer -->
-    <footer class="border-top bg-light py-3">
+        <!-- Campus Events Footer -->
+    <footer class="campus-site-footer">
 
-        <div class="container text-center">
-            Campus Events &middot; Internet Programming
+        <div class="container">
+
+            <div class="campus-footer-top">
+
+                <!-- Clickable campus brand -->
+                <a href="index.html"
+                   class="campus-footer-brand"
+                   aria-label="Campus Events Home">
+
+                    <span class="campus-footer-logo">
+                        CE
+                    </span>
+
+                    <span class="campus-footer-title">
+                        Campus Events
+                    </span>
+
+                </a>
+
+                <!-- Footer navigation -->
+                <nav class="campus-footer-nav"
+                     aria-label="Footer navigation">
+
+                    <a href="events.html">
+                        Events
+                    </a>
+
+                    <a href="saved-events.html">
+                        Saved Events
+                    </a>
+
+                    <a href="contact.html" aria-current="page">
+                        Contact
+                    </a>
+
+                </nav>
+
+            </div>
+
+            <!-- Course information -->
+            <p class="campus-footer-course mb-0">
+                AII005 &middot; Internet Programming
+            </p>
+
         </div>
 
     </footer>
@@ -322,5 +639,100 @@
             integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
             crossorigin="anonymous"></script>
 
+    <!-- International Telephone Input JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.13/dist/js/intlTelInput.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const phoneInput = document.getElementById("phoneNumber");
+            const phoneError = document.getElementById("phoneError");
+            const contactForm = document.getElementById("contactForm");
+
+            if (!phoneInput || !phoneError || !contactForm) {
+                return;
+            }
+
+            if (typeof window.intlTelInput !== "function") {
+                phoneInput.classList.add("is-invalid");
+                phoneError.textContent =
+                    "Phone selector could not load. Please check your internet connection.";
+                return;
+            }
+
+            // Initialise international country selector
+            const iti = window.intlTelInput(phoneInput, {
+                countrySearch: true,
+                separateDialCode: true,
+                countrySelectorMode: "AUTO",
+
+                loadUtils: () => import(
+                    "https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.13/dist/js/utils.js"
+                )
+            });
+
+            // Validate the number when the user leaves the phone field
+            async function validatePhone() {
+
+                if (!phoneInput.value.trim()) {
+                    phoneInput.setCustomValidity(
+                        "Please enter your phone number."
+                    );
+
+                    phoneInput.classList.add("is-invalid");
+                    phoneInput.classList.remove("is-valid");
+
+                    return false;
+                }
+
+                try {
+                    await iti.promise;
+                } catch (error) {
+                    phoneInput.classList.add("is-invalid");
+                    phoneError.textContent =
+                        "Phone validation could not load. Check your internet connection.";
+
+                    return false;
+                }
+
+                const valid = iti.isValidNumber();
+
+                phoneInput.setCustomValidity(
+                    valid ? "" : "Please enter a valid phone number."
+                );
+
+                phoneInput.classList.toggle("is-invalid", !valid);
+                phoneInput.classList.toggle("is-valid", valid);
+
+                return valid;
+            }
+
+            phoneInput.addEventListener("blur", validatePhone);
+
+            // Clear the old error when the user edits the number
+            phoneInput.addEventListener("input", function () {
+                phoneInput.setCustomValidity("");
+                phoneInput.classList.remove("is-invalid");
+                phoneInput.classList.remove("is-valid");
+            });
+
+            // Clear old validation when a different country is selected
+            phoneInput.addEventListener("countrychange", function () {
+                phoneInput.setCustomValidity("");
+                phoneInput.classList.remove("is-invalid");
+                phoneInput.classList.remove("is-valid");
+            });
+
+            // Reset phone validation when Clear Form is clicked
+            contactForm.addEventListener("reset", function () {
+                setTimeout(function () {
+                    phoneInput.setCustomValidity("");
+                    phoneInput.classList.remove("is-invalid");
+                    phoneInput.classList.remove("is-valid");
+                }, 0);
+            });
+
+        });
+    </script>
 </body>
 </html>
