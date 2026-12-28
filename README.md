@@ -1,57 +1,53 @@
 # Campus Events Website
 
-An Internet Programming group project. We are building a website where students can find campus events, check the time and location, and save events they want to attend.
+An AII005 Internet Programming group project. Students can browse campus events, find dates and venues, and save events they plan to attend. We use HTML, CSS, JavaScript and Bootstrap 5. Our reference is the [MIT Events Calendar](https://calendar.mit.edu/).
 
-We plan to use HTML, CSS, JavaScript and Bootstrap 5. Our example is the [MIT Events Calendar](https://calendar.mit.edu/).
+## Open the site
+
+Double-click [index.html](index.html) in File Explorer to open it in Chrome or Edge. Keep your internet connection on so the Bootstrap CDN and the Contact map can load.
+
+To edit the site in VS Code, open the project folder with **File → Open Folder**. Save your changes and refresh the browser to see them.
 
 ## Group members and pages
 
-| Member | Page | File | First task |
-| --- | --- | --- | --- |
-| David Mara | Home | `index.html` | Add the homepage heading and a featured event. Set up the shared navbar and styles. |
-| Emir Baltaci | Events | `events.html` | Add the Events heading and one sample event card. |
-| Bilgesu | Event Details | `event-details.html` | Add the name, date, time and location for one sample event. |
-| Mariam Baharia | Saved Events | `saved-events.html` | Add the page heading and a message for when no events are saved. |
-| Dennis Anderson | Contact | `contact.html` | Add the page heading and the fields for a contact form. |
+| Member | Page and file | Responsibilities |
+| --- | --- | --- |
+| David Mara | [Home](index.html) and [Profile](profile.html) | Home calendar, featured events, Surprise Me, profile, logo and shared design |
+| Emir Baltaci | [Events](events.html) | Event listings, search, sorting and filters |
+| Bilgesu | [Event Details](event-details.html) | Event information and Back navigation to the right event |
+| Mariam Baharia | [Saved Events](saved-events.html) | Attendance plans, calendar reminders and green saved dates |
+| Dennis Anderson | [Contact](contact.html) | Contact form, phone number and Near East University map |
 
-Once the pages are added, open `index.html` in a browser to preview the site.
+## Shared files
 
-## How we will work
+- `assets/site.css` contains the shared layout, colors, and fonts.
+- `assets/site.js` contains the JavaScript used across the pages.
+- `assets/events-data.js` contains the 21 event listings. Changes there update the events list, calendar, and details.
+- `images/` contains the GO ticket logo and illustrative event photos. [Pexels license](https://www.pexels.com/license/)
 
-1. Accept the GitHub invitation and clone the repository once.
-2. Before starting a new change, switch to `main`, pull the latest changes, and create a branch for your task.
-3. Edit your own page. Commit and push your changes from your own computer using a Git email linked to your GitHub account.
-4. Open a pull request into `main`. Someone else checks the page, then we merge it.
-5. After the merge, switch back to `main` and pull to see the combined work.
+The login form opens a profile using browser storage and discards the sample password. Saved events and attendance plans stay in the browser. Use **Download reminder** on a saved event to import a reminder into your calendar app. The Contact form prepares a text message that you send from your messaging app.
 
-For example, Emir can run this in the project folder to start the Events page:
+## Work on dev
+
+Accept the GitHub invitation before your first clone.
 
 ```bash
-git switch main
-git pull
-git switch -c emir-events
+git clone --branch dev https://github.com/lifeISJokeORNot/campus-events-website.git
+cd campus-events-website
 ```
 
-After creating `events.html` and opening it in the browser to check it:
+1. In an existing checkout, run `git status`. Review any local edits before pulling.
+2. From a clean checkout, run `git switch dev` and `git pull --ff-only`.
+3. Edit your assigned page, test it in the browser, and coordinate any edits to shared files.
+4. Stage only the files for your change and commit using a Git email linked to your GitHub account. Pull and push to `dev`.
+
+For example, to update the Events page, run these commands after reviewing your edits.
 
 ```bash
 git add events.html
-git commit -m "Add the first event card"
-git push -u origin emir-events
+git commit -m "Update the Events page"
+git pull --rebase origin dev
+git push origin dev
 ```
 
-Use your own page and branch name for your work. On GitHub, check that your commit is linked to your profile. See [GitHub's commit email guide](https://docs.github.com/en/account-and-profile/concepts/email-addresses) if it isn't.
-
-## First group call
-
-- Have everyone accept the invite and open their own copy of the project.
-- Let each person start the page listed above and try making their first commit and push.
-- Open one pull request together, check who made the commit, then merge it.
-- Have everyone switch to `main` and pull the merged page so they can see how updates arrive.
-- Agree on what each person will finish on Sunday and Monday before Tuesday's class.
-
-## Home page
-
-Open `index.html` in a browser while connected to the internet. Bootstrap's CSS link and JavaScript bundle are included in the HTML. The Home page starts with a navbar, an intro, sections for featured and upcoming events, and a footer.
-
-Use the same Bootstrap links on the other pages. For each event, show the title, date, time, and location. The navbar links can be updated as the group pages are added.
+If Git reports a conflict, resolve it with the teammate who worked on that file. After everyone reviews the combined site on `dev`, open a pull request into `main`.
