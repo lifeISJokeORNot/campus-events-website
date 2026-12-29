@@ -344,6 +344,30 @@
 
                         </div>
 
+                        <!-- Office Hours -->
+                        <div class="mt-4 p-3 rounded border border-secondary bg-black bg-opacity-25">
+
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h3 class="h5 mb-0">Office Hours</h3>
+                                <span class="badge text-bg-success">Support hours</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between gap-3 mb-2">
+                                <span class="text-white-50">Monday – Friday</span>
+                                <strong class="text-end">9:00 AM – 5:00 PM</strong>
+                            </div>
+
+                            <div class="d-flex justify-content-between gap-3">
+                                <span class="text-white-50">Saturday – Sunday</span>
+                                <strong class="text-end">Closed</strong>
+                            </div>
+
+                            <p class="small text-white-50 mt-3 mb-0">
+                                These are the Campus Events support hours.
+                            </p>
+
+                        </div>
+
                     </div>
                 </div>
 
@@ -492,15 +516,37 @@
                                           placeholder="Write your message here..."
                                           required></textarea>
 
-                                <div class="d-flex justify-content-between">
+                                <div class="invalid-feedback">
+                                    Please enter a message of at least 10 characters.
+                                </div>
 
-                                    <div class="invalid-feedback">
-                                        Please enter a message of at least 10 characters.
-                                    </div>
+                                <!-- Bootstrap Character Counter -->
+                                <div class="d-flex justify-content-between align-items-center mt-2">
 
-                                    <small class="text-body-secondary ms-auto">
-                                        <span id="characterCount">0</span>/1000
+                                    <small class="form-text">
+                                        Maximum 1000 characters
                                     </small>
+
+                                    <span id="characterCount"
+                                          class="badge text-bg-secondary">
+                                        0 / 1000
+                                    </span>
+
+                                </div>
+
+                                <!-- Bootstrap Progress Bar -->
+                                <div class="progress mt-2 rounded-pill"
+                                     role="progressbar"
+                                     aria-label="Message length"
+                                     aria-valuemin="0"
+                                     aria-valuemax="1000"
+                                     aria-valuenow="0"
+                                     style="height: 7px;">
+
+                                    <div id="messageProgress"
+                                         class="progress-bar bg-secondary rounded-pill"
+                                         style="width: 0%;">
+                                    </div>
 
                                 </div>
 
@@ -536,6 +582,126 @@
             </div>
 
         </div>
+
+        <!-- Frequently Asked Questions -->
+        <section class="mt-5" aria-labelledby="faqHeading">
+
+            <div class="text-center mb-4">
+
+                <h2 id="faqHeading" class="h3 fw-semibold mb-2">
+                    Frequently Asked Questions
+                </h2>
+
+                <p class="text-body-secondary mb-0">
+                    Find quick answers to common questions about Campus Events.
+                </p>
+
+            </div>
+
+            <div class="accordion" id="contactFaq">
+
+                <!-- FAQ 1 -->
+                <div class="accordion-item">
+
+                    <h3 class="accordion-header" id="faqQuestionOne">
+
+                        <button class="accordion-button"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faqAnswerOne"
+                                aria-expanded="true"
+                                aria-controls="faqAnswerOne">
+
+                            What can I contact the Campus Events team about?
+
+                        </button>
+
+                    </h3>
+
+                    <div id="faqAnswerOne"
+                         class="accordion-collapse collapse show"
+                         aria-labelledby="faqQuestionOne"
+                         data-bs-parent="#contactFaq">
+
+                        <div class="accordion-body">
+                            You can contact us with general enquiries,
+                            event suggestions, or questions about problems
+                            with the website.
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="accordion-item">
+
+                    <h3 class="accordion-header" id="faqQuestionTwo">
+
+                        <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faqAnswerTwo"
+                                aria-expanded="false"
+                                aria-controls="faqAnswerTwo">
+
+                            How can I suggest a campus event?
+
+                        </button>
+
+                    </h3>
+
+                    <div id="faqAnswerTwo"
+                         class="accordion-collapse collapse"
+                         aria-labelledby="faqQuestionTwo"
+                         data-bs-parent="#contactFaq">
+
+                        <div class="accordion-body">
+                            Select "Event Suggestion" in the contact form
+                            and describe your event idea, including any
+                            useful details.
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="accordion-item">
+
+                    <h3 class="accordion-header" id="faqQuestionThree">
+
+                        <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faqAnswerThree"
+                                aria-expanded="false"
+                                aria-controls="faqAnswerThree">
+
+                            What should I include when reporting a website problem?
+
+                        </button>
+
+                    </h3>
+
+                    <div id="faqAnswerThree"
+                         class="accordion-collapse collapse"
+                         aria-labelledby="faqQuestionThree"
+                         data-bs-parent="#contactFaq">
+
+                        <div class="accordion-body">
+                            Explain what happened, which page you were using,
+                            and the steps that caused the problem.
+                            Do not include passwords or other private information.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
 
     <!-- Campus Location Map -->
         <!-- Campus Location -->
@@ -731,6 +897,86 @@
                     phoneInput.classList.remove("is-valid");
                 }, 0);
             });
+
+        });
+    </script>
+
+    <!-- Message Character Counter JavaScript -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const messageField = document.getElementById("message");
+            const characterCount = document.getElementById("characterCount");
+            const messageProgress = document.getElementById("messageProgress");
+            const contactForm = document.getElementById("contactForm");
+
+            if (!messageField || !characterCount || !messageProgress) {
+                return;
+            }
+
+            const maxCharacters =
+                Number(messageField.getAttribute("maxlength")) || 1000;
+
+            function updateCharacterCounter() {
+
+                const currentLength = messageField.value.length;
+
+                const percentage = Math.min(
+                    (currentLength / maxCharacters) * 100,
+                    100
+                );
+
+                characterCount.textContent =
+                    currentLength + " / " + maxCharacters;
+
+                messageProgress.style.width = percentage + "%";
+
+                messageProgress.parentElement.setAttribute(
+                    "aria-valuenow",
+                    currentLength
+                );
+
+                messageProgress.parentElement.setAttribute(
+                    "aria-valuetext",
+                    currentLength + " of " + maxCharacters + " characters"
+                );
+
+                let status = "secondary";
+
+                if (percentage >= 95) {
+                    status = "danger";
+                } else if (percentage >= 80) {
+                    status = "warning";
+                } else if (currentLength > 0) {
+                    status = "success";
+                }
+
+                characterCount.className =
+                    "badge text-bg-" + status;
+
+                messageProgress.className =
+                    "progress-bar bg-" + status + " rounded-pill";
+            }
+
+            messageField.addEventListener(
+                "input",
+                updateCharacterCounter
+            );
+
+            if (contactForm) {
+
+                contactForm.addEventListener("reset", function () {
+
+                    window.setTimeout(
+                        updateCharacterCounter,
+                        0
+                    );
+
+                });
+
+            }
+
+            updateCharacterCounter();
 
         });
     </script>
