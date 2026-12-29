@@ -13,7 +13,7 @@ To edit the site in VS Code, open the project folder with **File → Open Folder
 | Member | Page and file | Responsibilities |
 | --- | --- | --- |
 | David Mara | [Home](index.html) and [Profile](profile.html) | Home banner, calendar, featured events, Surprise Me, profile and logo |
-| Emir Baltaci | [Events](events.html) | Event listings, search, sorting and filters |
+| Emir Baltaci | [Events](events.html) | Event listings and photos, search, sorting and filters |
 | Bilgesu | [Event Details](event-details.html) and [About Us](about.html) | Event information, Back navigation and the illustrated team page |
 | Mariam Baharia | [Saved Events](saved-events.html) | Attendance plans, calendar reminders and green saved dates |
 | Dennis Anderson | [Contact](contact.html) and [Sign Up](signup.html) | Contact form, country-code picker, FAQ, campus map and profile sign-up |
