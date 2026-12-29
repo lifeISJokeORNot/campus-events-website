@@ -12,20 +12,20 @@ To edit the site in VS Code, open the project folder with **File → Open Folder
 
 | Member | Page and file | Responsibilities |
 | --- | --- | --- |
-| David Mara | [Home](index.html) and [Profile](profile.html) | Home calendar, featured events, Surprise Me, profile, logo and shared design |
+| David Mara | [Home](index.html) and [Profile](profile.html) | Home banner, calendar, featured events, Surprise Me, profile, logo and shared design |
 | Emir Baltaci | [Events](events.html) | Event listings, search, sorting and filters |
-| Bilgesu | [Event Details](event-details.html) | Event information and Back navigation to the right event |
+| Bilgesu | [Event Details](event-details.html) and [About Us](about.html) | Event information, Back navigation and the illustrated team page |
 | Mariam Baharia | [Saved Events](saved-events.html) | Attendance plans, calendar reminders and green saved dates |
-| Dennis Anderson | [Contact](contact.html) | Contact form, phone number and Near East University map |
+| Dennis Anderson | [Contact](contact.html) and [Sign Up](signup.html) | Contact form, country-code picker, FAQ, campus map and profile sign-up |
 
 ## Shared files
 
 - `assets/site.css` contains the shared layout, colors, and fonts.
 - `assets/site.js` contains the JavaScript used across the pages.
 - `assets/events-data.js` contains the 21 event listings. Changes there update the events list, calendar, and details.
-- `images/` contains the GO ticket logo and illustrative event photos. [Pexels license](https://www.pexels.com/license/)
+- `images/` contains the GO ticket logo, event photos and home banner. [Pexels license](https://www.pexels.com/license/), [home banner photo by Aayush Khator on Unsplash](https://unsplash.com/photos/a-group-of-people-at-an-outdoor-event--xhsr9EuVCU)
 
-The login form opens a profile using browser storage and discards the sample password. Saved events and attendance plans stay in the browser. Use **Download reminder** on a saved event to import a reminder into your calendar app. The Contact form prepares a text message that you send from your messaging app.
+Sign Up creates a profile in the browser and opens the Profile page. The login form uses the same browser storage and discards the sample password. Saved events and attendance plans stay in the browser. Use **Download reminder** on a saved event to import a reminder into your calendar app. The Contact form prepares a text message that you send from your messaging app.
 
 ## Work on dev
 

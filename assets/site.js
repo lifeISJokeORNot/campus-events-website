@@ -32,8 +32,10 @@ function readStorage(key, fallback) {
 function writeStorage(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch {
     $("storageWarning").hidden = false;
+    return false;
   }
 }
 
@@ -235,6 +237,8 @@ document.addEventListener("click", async event => {
 function setProfileNav() {
   const link = $("profileNav");
   link.textContent = activeProfile.name ? "My profile" : "Log in";
+  const signupLink = $("signupNav");
+  if (signupLink) signupLink.hidden = Boolean(activeProfile.name);
 }
 
 function renderHome() {
@@ -782,6 +786,7 @@ function renderProfile() {
     $("saveProfile").textContent = signedIn ? "Save changes" : "Log in";
     $("saveProfile").disabled = false;
     $("signOut").hidden = !signedIn;
+    $("profileSignup").hidden = signedIn;
 
     const count = events.filter(item => Object.hasOwn(saved, item.id)).length;
     const attending = events.filter(item => going[item.id] === true && eventPhase(item) !== "past").length;
@@ -833,6 +838,35 @@ function renderProfile() {
     $("profileName").focus();
   });
   draw();
+}
+
+function renderSignup() {
+  const form = $("signupForm");
+  if (activeProfile.name) {
+    form.hidden = true;
+    $("signupExisting").hidden = false;
+    return;
+  }
+
+  const nameField = $("signupName");
+  const interestField = $("signupInterest");
+  interestField.insertAdjacentHTML("beforeend", categoryOptions());
+  $("signupSubmit").disabled = false;
+  nameField.addEventListener("input", () => nameField.setCustomValidity(""));
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const name = nameField.value.trim();
+    nameField.setCustomValidity(name.length < 2 ? "Enter your full name." : "");
+    if (!form.reportValidity()) return;
+
+    const profile = {name, email: $("signupEmail").value.trim(), interest: interestField.value};
+    if (!writeStorage(profileKey, profile)) {
+      $("signupStatus").textContent = "Allow browser storage to create your profile.";
+      return;
+    }
+    location.assign("profile.html");
+  });
 }
 
 function renderContact() {
@@ -921,6 +955,6 @@ setupBackToTop();
 setProfileNav();
 const screens = {
   index: renderHome, events: renderEvents, "event-details": renderDetails,
-  "saved-events": renderSaved, profile: renderProfile, contact: renderContact
+  "saved-events": renderSaved, profile: renderProfile, signup: renderSignup, contact: renderContact
 };
 screens[document.body.dataset.page]?.();
