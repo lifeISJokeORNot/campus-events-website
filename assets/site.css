@@ -195,6 +195,21 @@ h2 { line-height: 1.06; }
 .contact-call span, .directions { font-weight: 790; }
 .map { border-radius: .6rem; overflow: hidden; background: #f2e9db; border: 1px solid var(--ink); }
 .directions { display: inline-block; margin-top: .75rem; }
+#contactForm .iti { width: 100%; --iti-dropdown-bg: #fffdf6; }
+#contactForm .iti input { width: 100%; }
+.contact-faq { display: grid; grid-template-columns: .75fr 1.25fr; gap: 1.25rem; padding-bottom: clamp(2.5rem, 6vw, 4.25rem); }
+.contact-faq h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.contact-faq > div > p { color: var(--muted); }
+.faq-list { display: grid; gap: .65rem; min-width: 0; }
+.faq-item { background: #fffdf6; border: 1px solid var(--ink); border-radius: .65rem; }
+.faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: 1rem; cursor: pointer; font-weight: 780; list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; color: var(--violet); font-size: 1.4rem; line-height: 1; }
+.faq-item[open] summary { background: #ffd29d; border-radius: .6rem .6rem 0 0; }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item summary:focus-visible { outline: 3px solid #a54ee6; outline-offset: 3px; border-radius: .6rem; }
+.faq-item p { margin: 0; padding: .85rem 1rem 1rem; }
+.faq-item a { color: var(--violet); font-weight: 700; }
 .optional { color: var(--muted); font-weight: 500; }
 
 .site-footer { background: var(--ink); color: #fffdf6; padding: 1.6rem 0; }
@@ -211,7 +226,7 @@ h2 { line-height: 1.06; }
 @media (max-width: 767.98px) {
   .section-wrap { width: calc(100% - 2rem); }
   .site-nav .navbar-nav { padding-top: .75rem; }
-  .hero, .calendar-panel, .contact-layout, .profile-layout, .detail-hero, .detail-sections, .discovery-grid { grid-template-columns: 1fr; }
+  .hero, .calendar-panel, .contact-layout, .contact-faq, .profile-layout, .detail-hero, .detail-sections, .discovery-grid { grid-template-columns: 1fr; }
   .calendar-agenda { border-left: 0; border-top: 1px solid var(--ink); }
   .hero h1 { font-size: clamp(3.5rem, 12.5vw, 5.5rem); }
   .event-grid, .category-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }

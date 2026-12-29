@@ -838,6 +838,20 @@ function renderProfile() {
 function renderContact() {
   const form = $("contactForm");
   const message = $("message");
+  const phone = $("phoneNumber");
+  const phonePicker = typeof window.intlTelInput === "function" ? window.intlTelInput(phone, {
+    initialCountry: "tr",
+    countrySearch: true,
+    separateDialCode: true,
+    countrySelectorMode: "AUTO",
+    loadUtils: () => import("https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.13/dist/js/utils.js")
+  }) : null;
+  let phoneReady = false;
+  if (phonePicker) {
+    phonePicker.promise.then(() => { phoneReady = true; }).catch(() => {});
+  } else {
+    $("phoneHelp").textContent = "Include your country code, for example +90.";
+  }
   const suggested = new URLSearchParams(location.search).get("event");
   $("fullName").value = activeProfile.name || "";
   $("email").value = activeProfile.email || "";
@@ -847,24 +861,40 @@ function renderContact() {
     $("contactStatus").textContent = "";
     $("sendText").hidden = true;
   }
+  phone.addEventListener("countrychange", () => {
+    phone.setCustomValidity("");
+    clearDraft();
+  });
   form.addEventListener("input", () => {
     $("fullName").setCustomValidity("");
     message.setCustomValidity("");
+    phone.setCustomValidity("");
     clearDraft();
   });
   form.addEventListener("reset", () => {
     $("fullName").setCustomValidity("");
     message.setCustomValidity("");
-    setTimeout(clearDraft, 0);
+    phone.setCustomValidity("");
+    setTimeout(() => {
+      phonePicker?.setSelectedCountry("tr");
+      clearDraft();
+    }, 0);
   });
   form.addEventListener("submit", event => {
     event.preventDefault();
     $("fullName").setCustomValidity($("fullName").value.trim().length < 2 ? "Enter your name." : "");
     message.setCustomValidity(message.value.trim().length < 10 ? "Enter at least 10 characters." : "");
+    const enteredNumber = phone.value.trim();
+    const dialCode = phonePicker?.getSelectedCountry()?.dialCode;
+    const internationalNumber = (enteredNumber.startsWith("+") || !dialCode
+      ? enteredNumber : "+" + dialCode + enteredNumber).replace(/[\s().-]/g, "");
+    const validPhone = phoneReady ? phonePicker.isValidNumber() : /^\+[1-9]\d{6,14}$/.test(internationalNumber);
+    phone.setCustomValidity(validPhone ? "" : "Please enter a valid phone number with the correct country code.");
     if (!form.reportValidity()) return;
+    const callbackNumber = phoneReady ? phonePicker.getNumber() : internationalNumber;
     const number = $("contactPhone").getAttribute("href").slice(4);
     const subject = $("subject").value + (suggested ? " — " + suggested.slice(0, 120) : "");
-    const body = [subject, message.value.trim(), $("fullName").value.trim() + "\n" + $("email").value.trim()].join("\n\n");
+    const body = [subject, message.value.trim(), $("fullName").value.trim() + "\n" + $("email").value.trim() + "\n" + callbackNumber].join("\n\n");
     $("sendText").href = "sms:" + number + "?body=" + encodeURIComponent(body);
     $("sendText").hidden = false;
     $("contactStatus").textContent = "Your message is ready to review and send.";
