@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet the students behind Campus Events.">
+  <title>About us | Campus Events</title>
+  <link rel="icon" href="images/ce-logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script defer src="assets/events-data.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body data-page="about">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="section-wrap site-nav">
+        <a class="brand navbar-brand" href="index.html"><img src="images/ce-logo.png" width="60" height="60" alt="">Campus Events</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle menu"><span class="navbar-toggler-icon"></span></button>
+        <div class="navbar-collapse collapse" id="mainNav"><div class="navbar-nav ms-auto">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="events.html" class="nav-link">Events</a>
+          <a href="saved-events.html" class="nav-link">Saved events</a>
+          <a href="about.html" class="nav-link" aria-current="page">About Us</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <a href="profile.html" class="nav-link" id="profileNav">Profile</a>
+          <a href="signup.html" class="nav-link signup-nav" id="signupNav">Sign Up</a>
+        </div></div>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+  <section class="section-wrap page-intro">
+    <p class="kicker">About us</p>
+    <h1>Built for campus life.</h1>
+    <p class="lede">We’re five students who wanted an easier way to find out what’s happening on campus and make plans with friends.</p>
+  </section>
+  <section class="section-wrap team-section" aria-labelledby="teamHeading">
+    <h2 id="teamHeading">Meet the team.</h2>
+    <div class="team-grid">
+      <article class="team-card lilac">
+        <div class="team-portrait" aria-hidden="true">
+          <span class="avatar-hair"></span><span class="avatar-face"></span><span class="avatar-shirt"></span>
+        </div>
+        <div class="team-card-body">
+          <h3>David Mara</h3>
+          <p class="team-role">Website lead</p>
+          <p>Looks after the home page and brings the parts of the site together.</p>
+        </div>
+      </article>
+      <article class="team-card lime">
+        <div class="team-portrait" aria-hidden="true">
+          <span class="avatar-hair"></span><span class="avatar-face"></span><span class="avatar-shirt"></span>
+        </div>
+        <div class="team-card-body">
+          <h3>Emir Baltaci</h3>
+          <p class="team-role">Events coordinator</p>
+          <p>Keeps the calendar organized and finds activities worth sharing.</p>
+        </div>
+      </article>
+      <article class="team-card peach braid">
+        <div class="team-portrait" aria-hidden="true">
+          <span class="avatar-hair"></span><span class="avatar-face"></span><span class="avatar-shirt"></span>
+        </div>
+        <div class="team-card-body">
+          <h3>Bilgesu</h3>
+          <p class="team-role">Event information</p>
+          <p>Makes it easy to find what to expect, where to go and when to show up.</p>
+        </div>
+      </article>
+      <article class="team-card rose curls">
+        <div class="team-portrait" aria-hidden="true">
+          <span class="avatar-hair"></span><span class="avatar-face"></span><span class="avatar-shirt"></span>
+        </div>
+        <div class="team-card-body">
+          <h3>Mariam Baharia</h3>
+          <p class="team-role">Student experience</p>
+          <p>Makes it easier to save events and plan what to attend.</p>
+        </div>
+      </article>
+      <article class="team-card sky side-part">
+        <div class="team-portrait" aria-hidden="true">
+          <span class="avatar-hair"></span><span class="avatar-face"></span><span class="avatar-shirt"></span>
+        </div>
+        <div class="team-card-body">
+          <h3>Dennis Anderson</h3>
+          <p class="team-role">Community contact</p>
+          <p>Handles questions and helps turn student suggestions into event ideas.</p>
+        </div>
+      </article>
+    </div>
+    <a class="action ghost" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a>
+  </section>
+  </main>
+  <footer class="site-footer">
+    <div class="section-wrap footer-row">
+      <a class="brand" href="index.html"><img src="images/ce-logo.png" alt="" width="60" height="60">Campus Events</a>
+      <nav aria-label="Footer navigation"><a href="events.html">Events</a><a href="saved-events.html">Saved events</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></nav>
+      <small>Campus Events · Student life</small>
+    </div>
+  </footer>
+  <button type="button" id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top" hidden>
+    <span aria-hidden="true">↑</span>
+  </button>
+  <div id="announcement" class="visually-hidden" role="status"></div>
+  <p id="storageWarning" class="storage-warning" hidden>This browser blocked storage. Changes last until you leave this page.</p>
+</body>
+</html>
