@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Set up your Campus Events profile.">
+  <title>Sign up | Campus Events</title>
+  <link rel="icon" href="images/ce-logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script defer src="assets/events-data.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body data-page="signup">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="section-wrap site-nav">
+        <a class="brand navbar-brand" href="index.html"><img src="images/ce-logo.png" width="60" height="60" alt="">Campus Events</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle menu"><span class="navbar-toggler-icon"></span></button>
+        <div class="navbar-collapse collapse" id="mainNav"><div class="navbar-nav ms-auto">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="events.html" class="nav-link">Events</a>
+          <a href="saved-events.html" class="nav-link">Saved events</a>
+          <a href="about.html" class="nav-link">About Us</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <a href="profile.html" class="nav-link" id="profileNav">Profile</a>
+          <a href="signup.html" class="nav-link signup-nav" id="signupNav" aria-current="page">Sign Up</a>
+        </div></div>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+  <section class="section-wrap page-intro">
+    <h1>Sign up.</h1>
+    <p class="lede">Set up your profile and make it easier to plan what you want to attend.</p>
+  </section>
+  <section class="section-wrap profile-layout" aria-label="Profile sign-up">
+    <div class="paper-panel">
+      <div id="signupExisting" hidden>
+        <h2>Your profile is ready.</h2>
+        <p>You already have an open profile in this browser.</p>
+        <a class="action filled" href="profile.html">Open my profile <span aria-hidden="true">↗</span></a>
+      </div>
+      <form id="signupForm">
+        <h2>Create your profile</h2>
+        <div class="mb-3">
+          <label class="form-label" for="signupName">Full name</label>
+          <input class="form-control" id="signupName" autocomplete="name" minlength="2" maxlength="60" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="signupEmail">Email</label>
+          <input class="form-control" id="signupEmail" type="email" autocomplete="email" maxlength="254" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="signupInterest">Favourite category <span class="optional">(optional)</span></label>
+          <select class="form-select" id="signupInterest"><option value="">Choose later</option></select>
+        </div>
+        <p class="form-text" id="signupPrivacy">Your profile is saved in this browser.</p>
+        <button class="action filled" type="submit" id="signupSubmit" aria-describedby="signupPrivacy" disabled>Create profile</button>
+        <p class="profile-signup-link mb-0">Already have a profile? <a href="profile.html">Log in</a>.</p>
+        <p class="result-count mb-0" role="status" id="signupStatus"></p>
+        <noscript><p class="mb-0">Turn on JavaScript to create a profile.</p></noscript>
+      </form>
+    </div>
+    <aside class="profile-summary signup-note">
+      <h2>Make campus plans.</h2>
+      <ul>
+        <li>Save events you want to come back to.</li>
+        <li>Keep track of what you plan to attend.</li>
+        <li>Find more events in your favourite category.</li>
+      </ul>
+    </aside>
+  </section>
+  </main>
+  <footer class="site-footer">
+    <div class="section-wrap footer-row">
+      <a class="brand" href="index.html"><img src="images/ce-logo.png" alt="" width="60" height="60">Campus Events</a>
+      <nav aria-label="Footer navigation"><a href="events.html">Events</a><a href="saved-events.html">Saved events</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></nav>
+      <small>Campus Events · Student life</small>
+    </div>
+  </footer>
+  <button type="button" id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top" hidden>
+    <span aria-hidden="true">↑</span>
+  </button>
+  <div id="announcement" class="visually-hidden" role="status"></div>
+  <p id="storageWarning" class="storage-warning" hidden>This browser blocked storage. Changes last until you leave this page.</p>
+</body>
+</html>

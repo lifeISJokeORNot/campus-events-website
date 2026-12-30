@@ -3,123 +3,147 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Campus Events</title>
+  <meta name="description" content="Find campus events, browse the calendar, and save what you want to attend.">
+  <title>Home | Campus Events</title>
+  <link rel="icon" href="images/ce-logo.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script defer src="assets/events-data.js"></script>
+  <script defer src="assets/site.js"></script>
 </head>
-<body>
-  <nav class="navbar navbar-expand-md bg-dark" data-bs-theme="dark" aria-label="Main navigation">
-    <div class="container">
-      <a class="navbar-brand" href="index.html">Campus Events</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
-              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="#featured">Featured</a></li>
-          <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
-          <li class="nav-item"><a class="nav-link" href="saved-events.html">Saved Events</a></li>
-          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-        </ul>
+<body data-page="index">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="section-wrap site-nav">
+        <a class="brand navbar-brand" href="index.html"><img src="images/ce-logo.png" width="60" height="60" alt="">Campus Events</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle menu"><span class="navbar-toggler-icon"></span></button>
+        <div class="navbar-collapse collapse" id="mainNav"><div class="navbar-nav ms-auto">
+          <a href="index.html" class="nav-link" aria-current="page">Home</a>
+          <a href="events.html" class="nav-link">Events</a>
+          <a href="saved-events.html" class="nav-link">Saved events</a>
+          <a href="about.html" class="nav-link">About Us</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <a href="profile.html" class="nav-link" id="profileNav">Profile</a>
+          <a href="signup.html" class="nav-link signup-nav" id="signupNav">Sign Up</a>
+        </div></div>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <noscript><p class="section-wrap my-3">Turn on JavaScript to view the calendar, events and saved list.</p></noscript>
+<section class="home-banner">
+<div class="hero section-wrap">
+  <div class="hero-copy">
+    <p class="kicker"><span class="edition-mark" aria-hidden="true">✳</span> Discover campus life</p>
+    <h1>Make a date<br>with <em>campus.</em></h1>
+  </div>
+  <div class="hero-intro">
+    <p class="lede">Find student activities, workshops and campus traditions. Pick a date to plan your next campus experience.</p>
+    <div class="action-row">
+      <a class="action filled" href="#calendar">View calendar <span aria-hidden="true">↓</span></a>
+      <a class="action ghost" href="events.html">Explore all events <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</div>
+</section>
+<section class="calendar-band" id="calendar">
+  <div class="section-wrap">
+    <div class="section-heading">
+      <div><h2>Pick a date.</h2><p>Select a day to see what’s on.</p></div>
+      <a class="action ghost" href="events.html">Browse every event <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="calendar-panel">
+      <div class="calendar-grid">
+        <div class="calendar-toolbar">
+          <h3 id="calendarMonth" aria-live="polite"></h3>
+          <div class="step-buttons">
+            <button type="button" class="square-button" id="prevMonth" aria-label="Previous month">←</button>
+            <button type="button" class="square-button" id="nextMonth" aria-label="Next month">→</button>
+          </div>
+        </div>
+        <table class="month-table" aria-labelledby="calendarMonth">
+          <thead><tr><th scope="col"><abbr title="Monday">Mon</abbr></th><th scope="col"><abbr title="Tuesday">Tue</abbr></th><th scope="col"><abbr title="Wednesday">Wed</abbr></th><th scope="col"><abbr title="Thursday">Thu</abbr></th><th scope="col"><abbr title="Friday">Fri</abbr></th><th scope="col"><abbr title="Saturday">Sat</abbr></th><th scope="col"><abbr title="Sunday">Sun</abbr></th></tr></thead>
+          <tbody id="calendarDays"></tbody>
+        </table>
+        <p class="calendar-key"><span aria-hidden="true"></span> Campus event <span class="saved-key" aria-hidden="true"></span> Saved by you</p>
+      </div>
+      <div class="calendar-agenda" id="calendarAgenda" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+<div class="section-wrap discovery-grid">
+  <section class="feature" aria-labelledby="feature-heading">
+    <div class="feature-top"><h2 id="feature-heading">In the spotlight</h2><span id="featureCount">01 / 03</span></div>
+    <div id="featurePost" aria-live="polite"></div>
+    <div class="feature-controls">
+      <div id="featureDots" class="feature-dots" aria-label="Choose a featured event"></div>
+      <div class="step-buttons">
+        <button type="button" class="square-button" id="prevFeature" aria-label="Previous featured event">←</button>
+        <button type="button" class="square-button" id="nextFeature" aria-label="Next featured event">→</button>
       </div>
     </div>
-  </nav>
-
-  <main class="container py-4">
-    <h1>What's happening on campus?</h1>
-    <p>Find workshops, club meetings, and sports events.</p>
-
-    <section id="featured" class="my-4" aria-labelledby="featured-title">
-      <h2 id="featured-title">Featured events</h2>
-      <div id="featuredCarousel" class="carousel slide bg-dark text-white rounded" role="region" aria-label="Featured event slides">
-        <div class="carousel-inner text-center">
-          <div class="carousel-item active">
-            <div class="w-75 mx-auto px-2 py-4 py-md-5">
-              <h3 class="h4">Campus Music Festival</h3>
-              <p class="mb-1"><time datetime="2027-04-18T17:00">18 April 2027 at 17:00</time></p>
-              <p class="mb-0">Main Campus Green</p>
-            </div>
-          </div>
-
-          <div class="carousel-item">
-            <div class="w-75 mx-auto px-2 py-4 py-md-5">
-              <h3 class="h4">Technology &amp; Innovation Day</h3>
-              <p class="mb-1"><time datetime="2027-04-22T10:00">22 April 2027 at 10:00</time></p>
-              <p class="mb-0">Engineering Building</p>
-            </div>
-          </div>
-
-          <div class="carousel-item">
-            <div class="w-75 mx-auto px-2 py-4 py-md-5">
-              <h3 class="h4">Student Career Fair</h3>
-              <p class="mb-1"><time datetime="2027-04-25T11:00">25 April 2027 at 11:00</time></p>
-              <p class="mb-0">University Sports Hall</p>
-            </div>
-          </div>
-        </div>
-
-        <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Previous featured event</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Next featured event</span>
-        </button>
-      </div>
-    </section>
-
-    <section id="events" class="my-4" aria-labelledby="events-title">
-      <h2 id="events-title">Upcoming events</h2>
-      <p class="text-body-secondary">Sample events for the class project.</p>
-      <div class="row row-cols-1 row-cols-md-3 g-3">
-        <div class="col">
-          <article class="card h-100">
-            <div class="card-body d-flex flex-column">
-              <h3 class="h5 card-title">Campus Music Festival</h3>
-              <p class="card-text mb-1"><time datetime="2027-04-18T17:00">18 April 2027</time> · 17:00–21:00</p>
-              <p class="card-text text-body-secondary mb-2">Main Campus Green</p>
-              <p class="card-text">Hear student bands perform on campus.</p>
-              <a class="btn btn-outline-dark align-self-start mt-auto" href="event-details.html#music-festival">View details<span class="visually-hidden"> for Campus Music Festival</span></a>
-            </div>
-          </article>
-        </div>
-
-        <div class="col">
-          <article class="card h-100">
-            <div class="card-body d-flex flex-column">
-              <h3 class="h5 card-title">Technology &amp; Innovation Day</h3>
-              <p class="card-text mb-1"><time datetime="2027-04-22T10:00">22 April 2027</time> · 10:00–15:00</p>
-              <p class="card-text text-body-secondary mb-2">Engineering Building</p>
-              <p class="card-text">See demos of projects made by students.</p>
-              <a class="btn btn-outline-dark align-self-start mt-auto" href="event-details.html#technology-day">View details<span class="visually-hidden"> for Technology &amp; Innovation Day</span></a>
-            </div>
-          </article>
-        </div>
-
-        <div class="col">
-          <article class="card h-100">
-            <div class="card-body d-flex flex-column">
-              <h3 class="h5 card-title">Student Career Fair</h3>
-              <p class="card-text mb-1"><time datetime="2027-04-25T11:00">25 April 2027</time> · 11:00–16:00</p>
-              <p class="card-text text-body-secondary mb-2">University Sports Hall</p>
-              <p class="card-text">Meet employers and ask about internships.</p>
-              <a class="btn btn-outline-dark align-self-start mt-auto" href="event-details.html#career-fair">View details<span class="visually-hidden"> for Student Career Fair</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+  </section>
+<section class="browse-section">
+  <div class="section-heading"><div><h2>Find your thing.</h2></div><button class="action ghost" id="surpriseEvent" type="button" aria-haspopup="dialog" aria-controls="surpriseModal">Surprise me <span aria-hidden="true">✳</span></button></div>
+  <div class="category-grid" id="categoryGrid"></div>
+</section>
+</div>
   </main>
-
-  <footer class="border-top bg-light py-3">
-    <div class="container">Campus Events · Internet Programming</div>
+  <footer class="site-footer">
+    <div class="section-wrap footer-row">
+      <a class="brand" href="index.html"><img src="images/ce-logo.png" alt="" width="60" height="60">Campus Events</a>
+      <nav aria-label="Footer navigation"><a href="events.html">Events</a><a href="saved-events.html">Saved events</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></nav>
+      <small>Campus Events · Student life</small>
+    </div>
   </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
-          integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <div class="modal fade" id="surpriseModal" tabindex="-1" aria-labelledby="surpriseTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable surprise-dialog">
+      <div class="modal-content surprise-modal">
+        <div class="modal-header surprise-header">
+          <h2 class="modal-title" id="surpriseTitle" tabindex="-1">Surprise me <span aria-hidden="true">✳</span></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body surprise-body">
+          <div class="surprise-draw" id="surpriseDraw">
+            <div class="surprise-wheel-wrap" aria-hidden="true">
+              <span class="surprise-pointer"></span>
+              <div class="surprise-wheel" id="surpriseWheel"><span>✳</span></div>
+            </div>
+            <p id="surpriseStatus" role="status">Finding your next campus event…</p>
+          </div>
+          <article class="surprise-result" id="surpriseResult" hidden>
+            <div class="surprise-photo" id="surprisePhoto"></div>
+            <div class="surprise-info">
+              <div class="surprise-meta" id="surpriseCategory"></div>
+              <h3 id="surpriseName" tabindex="-1"></h3>
+              <p class="surprise-when" id="surpriseWhen"></p>
+              <p class="surprise-venue" id="surpriseVenue"></p>
+              <p class="surprise-description" id="surpriseDescription"></p>
+              <p id="surpriseFeedback" class="surprise-feedback" role="status" hidden></p>
+            </div>
+          </article>
+          <div class="empty-panel" id="surpriseEmpty" hidden>
+            <h3>More events are on the way.</h3>
+            <p>Check the events calendar for new dates.</p>
+            <a class="action filled" href="events.html?status=all">Explore events ↗</a>
+          </div>
+        </div>
+        <div class="modal-footer surprise-actions" id="surpriseActions" hidden>
+          <a class="action filled" id="surpriseDetails" href="events.html">View Details ↗</a>
+          <button type="button" class="action lime" id="surpriseSave" data-save-label="Save Event" aria-pressed="false">Save Event</button>
+          <button type="button" class="action ghost" id="surpriseAgain">Try Again <span aria-hidden="true">↻</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button type="button" id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top" hidden>
+    <span aria-hidden="true">↑</span>
+  </button>
+  <div id="announcement" class="visually-hidden" role="status"></div>
+  <p id="storageWarning" class="storage-warning" hidden>This browser blocked storage. Changes last until you leave this page.</p>
 </body>
 </html>
